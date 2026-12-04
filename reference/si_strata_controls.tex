@@ -1,0 +1,75 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{.94\linewidth}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{BP+LSD at 90 per cent Lee retention. Columns give measured errors/shots by the minimum fault counts in the model. The last column is the percentage of the indicated errors with \(F\le C\). Dashes denote empty strata or zero total errors.}\label{tab:classrisk}\\
+\toprule File & Kept subset & \(F<C\) & \(F=C\) & \(F>C\) & Share (\%) \\\midrule\endfirsthead
+\multicolumn{6}{l}{\emph{Supplementary Table \thetable\ (continued)}}\\
+\toprule File & Kept subset & \(F<C\) & \(F=C\) & \(F>C\) & Share (\%) \\\midrule\endhead
+\bottomrule\endfoot
+W7Z1 & all & -- & -- & 0/45,000 & -- \\
+W7Z1 & unanimous & -- & -- & 0/45,000 & -- \\
+W7X1 & all & -- & -- & 1/45,000 & 0.00 \\
+W7X1 & unanimous & -- & -- & 1/45,000 & 0.00 \\
+K4Z1 & all & 2,557/2,922 & 4,714/11,435 & 1,831/43,025 & 79.88 \\
+K4Z1 & unanimous & 2,526/2,886 & 4,666/11,345 & 1,824/42,975 & 79.77 \\
+K4X1 & all & 1,878/2,121 & 5,323/11,456 & 1,825/42,609 & 79.78 \\
+K4X1 & unanimous & 1,823/2,061 & 5,239/11,342 & 1,802/42,535 & 79.67 \\
+K6Z1 & all & 2,016/2,238 & 7,556/16,347 & 4,339/51,072 & 68.81 \\
+K6Z1 & unanimous & 2,002/2,222 & 7,370/16,095 & 4,339/51,072 & 68.35 \\
+K6X1 & all & 1,737/1,928 & 9,092/17,533 & 5,283/56,612 & 67.21 \\
+K6X1 & unanimous & 1,528/1,716 & 9,044/17,467 & 5,283/56,612 & 66.68 \\
+K4Z2 & all & 1,130/1,278 & 2,053/3,602 & 550/4,120 & 85.27 \\
+K4Z2 & unanimous & 1,006/1,143 & 1,925/3,436 & 538/4,097 & 84.49 \\
+Kunlun & all & 9,318/10,487 & 28,738/60,373 & 13,828/197,438 & 73.35 \\
+Kunlun & unanimous & 8,885/10,028 & 28,244/59,685 & 13,786/197,291 & 72.92 \\
+\end{longtable}\endgroup
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{.94\linewidth}
+\begin{longtable}{@{}llrrr@{}}
+\caption{W3X10 at 80 per cent retention. Errors on shots kept exclusively by Lee or by the matching gap. Change counts additional errors retained on switching to the gap. The support is that of BP+LSD for every predictor.}\label{tab:swaps}\\
+\toprule Predictor & Measured class & Lee only & Gap only & Change \\\midrule\endfirsthead
+\multicolumn{5}{l}{\emph{Supplementary Table \thetable\ (continued)}}\\
+\toprule Predictor & Measured class & Lee only & Gap only & Change \\\midrule\endhead
+\bottomrule\endfoot
+Google-RL & Exterior required & 471 & 569 & +98 \\
+Google-RL & Interior compatible & 59 & 102 & +43 \\
+Google-RL & Non-unanimous & 0 & 2 & +2 \\
+PyMatching & Exterior required & 419 & 581 & +162 \\
+PyMatching & Interior compatible & 373 & 125 & -248 \\
+PyMatching & Non-unanimous & 0 & 3 & +3 \\
+BP+LSD & Exterior required & 541 & 686 & +145 \\
+BP+LSD & Interior compatible & 0 & 0 & +0 \\
+BP+LSD & Non-unanimous & 0 & 3 & +3 \\
+\end{longtable}\endgroup
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{.94\linewidth}
+\begin{longtable}{@{}rrrrrrrr@{}}
+\caption{Common circuit-noise control. PyMatching errors at 90 per cent retention in simulated ten-round surface memories. Ratios divide Lee risk by gap risk. The last columns give discordant errors; intervals resample paired blocks.}\label{tab:commonnoise}\\
+\toprule Distance & Kept & Lee & Gap & Ratio & 95\% interval & Lee only & Gap only \\\midrule\endfirsthead
+\multicolumn{8}{l}{\emph{Supplementary Table \thetable\ (continued)}}\\
+\toprule Distance & Kept & Lee & Gap & Ratio & 95\% interval & Lee only & Gap only \\\midrule\endhead
+\bottomrule\endfoot
+3 & 45,000 & 1,473 & 1,092 & 1.349 & [1.294, 1.411] & 543 & 162 \\
+5 & 45,000 & 698 & 315 & 2.216 & [2.011, 2.451] & 445 & 62 \\
+7 & 45,000 & 310 & 59 & 5.254 & [4.132, 6.960] & 260 & 9 \\
+\end{longtable}\endgroup
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{.94\linewidth}
+\begin{longtable}{@{}lrrrrrrr@{}}
+\caption{Held-out failure-risk estimates on locally unanimous Kunlun shots retained by Lee. Kept is the percentage of incoming test shots passing the training cutoff before restriction to unanimity. Supported counts test shots eligible for the within-score adjustment. Brier scores average squared error over every test shot. Gain is the percentage reduction from the Lee-only score. The final row uses Lee quantile bands; its adjustment requires no exact-score match.}\label{tab:calibration}\\
+\toprule File & Kept (\%) & Training & Test & Supported & Lee only & Lee + sign & Gain (\%) \\\midrule\endfirsthead
+\multicolumn{8}{l}{\emph{Supplementary Table \thetable\ (continued)}}\\
+\toprule File & Kept (\%) & Training & Test & Supported & Lee only & Lee + sign & Gain (\%) \\\midrule\endhead
+\bottomrule\endfoot
+K4Z1 & 91.38 & 28,597 & 29,043 & 6,075 & 0.07187 & 0.07003 & 2.56 \\
+K4X1 & 91.00 & 27,961 & 28,275 & 6,249 & 0.07360 & 0.07232 & 1.74 \\
+K6Z1 & 90.90 & 34,638 & 34,959 & 4,937 & 0.10330 & 0.10299 & 0.30 \\
+K6X1 & 90.77 & 37,900 & 38,213 & 5,842 & 0.10246 & 0.10156 & 0.88 \\
+K4Z2 & 90.98 & 4,352 & 4,362 & 360 & 0.15793 & 0.15777 & 0.10 \\
+Pooled & 90.99 & 133,448 & 134,852 & 23,463 & 0.09183 & 0.09083 & 1.10 \\
+\midrule
+Pooled (bands) & 90.99 & 133,448 & 134,852 & \textemdash & 0.10411 & 0.09415 & 9.57 \\
+\end{longtable}\endgroup

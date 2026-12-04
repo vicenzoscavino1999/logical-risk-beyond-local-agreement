@@ -1,0 +1,79 @@
+% TikZ panels for the two composite article figures. Dimensions are in bp.
+\definecolor{graphite}{HTML}{202830}
+\definecolor{ocean}{HTML}{0072B2}
+\definecolor{ice}{HTML}{E6F2F7}
+\definecolor{rust}{HTML}{B74E00}
+\definecolor{slate}{HTML}{596873}
+\tikzset{sheet/.style={x=1bp,y=1bp,text=graphite,
+  every node/.style={font=\sffamily\small,inner sep=0pt}},
+  head/.style={font=\sffamily\bfseries\large,anchor=west},
+  letter/.style={font=\sffamily\bfseries\Large,anchor=west},
+  panelname/.style={font=\sffamily\bfseries\small},
+  quiet/.style={font=\sffamily\footnotesize,text=slate},
+  vertex/.style={circle,inner sep=0pt,minimum size=4.8bp,
+    draw=ocean,fill=white,line width=1bp},
+  fired/.style={circle,inner sep=0pt,minimum size=6.3bp,fill=graphite}}
+
+\newcommand{\MechanismScheme}{%
+\begin{tikzpicture}[sheet]
+  \path[use as bounding box] (0,0) rectangle (529.2,145);
+  \node[letter] at (13,132) {a};
+  \node[head] at (34,132) {One detector record, two possible logical outcomes};
+  \foreach \origin/\wide in {16/0,284/1} {
+    \begin{scope}[shift={(\origin,0)}]
+      \fill[ice,rounded corners=5bp] (8,59) rectangle (221,97);
+      \draw[ocean,line width=1.7bp] (30,65)--(80,86)--(150,86)--(200,65);
+      \node[vertex] at (80,86) {}; \node[vertex] at (150,86) {};
+      \ifnum\wide=1
+        \draw[rust,dashed,line width=1.7bp] (30,65)--(115,41)--(200,65);
+        \node[vertex,draw=rust] at (115,41) {};
+        \node[panelname] at (115,110) {Wider search};
+        \node[text=rust] at (115,23) {Exterior path: 2 faults, logical 1};
+      \else
+        \node[panelname] at (115,110) {Local search};
+        \node[text=ocean] at (115,23) {Local path: 3 faults, logical 0};
+      \fi
+      \node[fired] at (30,65) {}; \node[fired] at (200,65) {};
+    \end{scope}
+  }
+  \draw[slate,-{Stealth[length=4bp]},line width=.85bp] (248,73)--(274,73);
+  \node[fired,minimum size=5bp] at (136,5) {};
+  \node[quiet,anchor=west] at (144,5) {Fired detector};
+  \fill[ice,draw=ocean!45,rounded corners=.8bp] (270,1.7) rectangle (281,8.3);
+  \node[quiet,anchor=west] at (287,5) {Local search region};
+\end{tikzpicture}}
+
+\newcommand{\SelectionScheme}{%
+\begin{tikzpicture}[sheet]
+  \path[use as bounding box] (0,0) rectangle (529.2,144);
+  \node[letter] at (13,132) {a};
+  \node[head] at (34,132) {Two ways to keep nine of the same ten shots};
+  \node[quiet,anchor=west] at (15,106) {Lee rank};
+  \foreach \i in {1,...,10}
+    \node[quiet] at ({119+37*(\i-1)},106) {\i};
+  \draw[slate,line width=.65bp] (110,94)--(110,97)--(387,97)--(387,94);
+  \draw[ocean,line width=.85bp] (405,94)--(405,97)--(462,97)--(462,94);
+  \node[quiet,anchor=north] at (249,93) {Accept directly};
+  \node[quiet,text=ocean,anchor=north] at (433.5,93) {Score by gap};
+  \node[panelname,anchor=west] at (15,68) {Two-stage};
+  \node[panelname,anchor=west] at (15,43) {Full gap};
+  \foreach \y/\dropped in {68/10,43/4}{
+    \foreach \i in {1,...,10}{
+      \ifnum\i=\dropped
+        \draw[draw=slate,densely dashed,line width=1bp] ({119+37*(\i-1)},\y) circle[radius=6.3bp];
+      \else
+        \filldraw[fill=ice,draw=ocean,line width=1bp] ({119+37*(\i-1)},\y) circle[radius=6.3bp];
+      \fi
+    }
+    \draw[rust,line width=1.5bp,line cap=round] (227,\y-3)--(233,\y+3)
+      (227,\y+3)--(233,\y-3);
+  }
+  \draw[slate,line width=.65bp] (110,33)--(110,30)--(462,30)--(462,33);
+  \node[quiet,anchor=north] at (286,27) {Score all ten by gap};
+  \filldraw[fill=ice,draw=ocean,line width=1bp] (95,6) circle[radius=4bp];
+  \node[quiet,anchor=west] at (104,6) {Kept};
+  \draw[slate,densely dashed,line width=1bp] (170,6) circle[radius=4bp];
+  \node[quiet,anchor=west] at (179,6) {Discarded};
+  \draw[rust,line width=1.5bp,line cap=round] (266,3)--(272,9) (266,9)--(272,3);
+  \node[quiet,anchor=west] at (279,6) {Error identified by final readout};
+\end{tikzpicture}}

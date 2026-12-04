@@ -1,0 +1,58 @@
+{
+  "shots": 50000,
+  "seed": 20261204,
+  "rounds": 10,
+  "rate": 0.005,
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "cells": [
+    {
+      "distance": 3,
+      "kept": 45000,
+      "lee": 1473,
+      "gap": 1092,
+      "ratio": 1.348901098901099,
+      "ci": [
+        1.2941751480650912,
+        1.4106687174446306
+      ],
+      "defined": 4000,
+      "lee_only": 543,
+      "gap_only": 162,
+      "circuit_sha256": "bf3fa6a26b789cef68970751ab7b14ab77ad9a4c213f3a16875707d5c82c0bcb",
+      "records_sha256": "203e3d4dd41a1714f829e133b322025178b0a464648c3261dd03d77752eca140"
+    },
+    {
+      "distance": 5,
+      "kept": 45000,
+      "lee": 698,
+      "gap": 315,
+      "ratio": 2.215873015873016,
+      "ci": [
+        2.010669996418826,
+        2.451087996879125
+      ],
+      "defined": 4000,
+      "lee_only": 445,
+      "gap_only": 62,
+      "circuit_sha256": "a98cc2c6d6bec0e784ea25a88764cb53041f0e5c4f7920e5f967e874816bc670",
+      "records_sha256": "81fefff8db12f0b78180e69852e725764e3c1062ea92bee78e321c27439ae977"
+    },
+    {
+      "distance": 7,
+      "kept": 45000,
+      "lee": 310,
+      "gap": 59,
+      "ratio": 5.254237288135593,
+      "ci": [
+        4.132279298328626,
+        6.959726517022239
+      ],
+      "defined": 4000,
+      "lee_only": 260,
+      "gap_only": 9,
+      "circuit_sha256": "8995958cfae93435ec1c62fce122762ddd046b37f9dfb3adee4242d493ddf14f",
+      "records_sha256": "7b3f7f00a1f01fd276aca8828d248ce6adf29c7714708e26bf9057ba0bf9ab54"
+    }
+  ]
+}
